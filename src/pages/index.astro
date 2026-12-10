@@ -11,7 +11,7 @@ const faqs = [
   { q: "What is chat search, or AI search?", a: "Chat search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot or Claude and gets an answer instead of a list of links. The trade calls it AI search. We build your website so those engines have the facts to name you." },
   { q: "What is GEO?", a: "GEO stands for Generative Engine Optimisation. SEO gets you onto a list of links. GEO gets you named in the answer. It means shaping your website and everything written about you so that AI engines such as ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude mention you and cite you." },
   { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this covers that groundwork and adds the AI work." },
-  { q: "What does it cost?", a: "$699 plus GST to set up. Then $129 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,350 plus GST and save $198. The setup fee applies either way." },
+  { q: "What does it cost?", a: "A one-off setup fee of $699 plus GST. Then $129 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,350 plus GST and save $198. The setup fee applies either way." },
   { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
   { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
   { q: "What kind of business is this for?", a: "Any business, anywhere in New Zealand, whose customers research before they choose: builders, mortgage advisers, jewellers, clinics, accountants, makers, specialists. If people ask who is best before they pick up the phone, this is for you." },
@@ -381,8 +381,9 @@ const sheet = [
       .pcard>*{position:relative}
       .pcard .row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
       .pcard .small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700}
-      .pcard .setup{font:800 2.2rem/1 var(--display);letter-spacing:-.03em;margin:8px 0 26px}
+      .pcard .setup{font:800 2.2rem/1 var(--display);letter-spacing:-.03em;margin:8px 0 10px}
       .pcard .setup span{font:500 .98rem/1 var(--body);color:rgba(255,255,255,.6);letter-spacing:0;margin-left:8px}
+      .pcard .magic{font:500 .98rem/1.45 var(--body);color:rgba(255,255,255,.75);margin:0 0 26px;max-width:30ch}
       .pcard .big{font:800 clamp(4.6rem,11vw,7.4rem)/.86 var(--display);letter-spacing:-.06em;color:var(--teal)}
       .pcard .per{font:600 1.1rem/1.3 var(--body);color:rgba(255,255,255,.8)}
       .pcard .terms{margin:22px 0 26px;color:rgba(255,255,255,.7);font-size:.98rem}
@@ -911,8 +912,9 @@ const sheet = [
       <section class="price" id="price">
         <div class="wrap cols">
           <div class="pcard rv">
-            <div class="small">To set up</div>
-            <div class="setup">$699 <span>once, plus GST</span></div>
+            <div class="small">One-off setup fee</div>
+            <div class="setup">$699 <span>plus GST</span></div>
+            <p class="magic">This is where the magic happens. Your site, rebuilt so AI reads every word.</p>
             <div class="small">Then</div>
             <div class="row"><div class="big">$129</div><div class="per">a month<br />plus GST</div></div>
             <p class="terms">12-month term. Website, hosting, GEO, SEO, the ongoing work and your monthly report, all in.</p>
@@ -929,7 +931,7 @@ const sheet = [
             <div class="bill"><span>SEO</span><b>$500 to $1,500 a month</b></div>
             <div class="bill"><span>GEO, the chat search work</span><b>$249 to $600 a month</b></div>
             <div class="bill"><span>Monthly AI tracking and report</span><b>$50 to $600 a month</b></div>
-            <div class="bill sum"><span>The five monthly bills, added together</span><b>$824 to $3,000 a month</b></div>
+            <div class="bill sum"><span>The five monthly bills together</span><b>$824 to $3,000 a month</b></div>
             <div class="bill one"><span>Get Found by AI, all five and the website</span><b>$129 a month</b></div>
             <p class="fine">Paying for none of it today? Then $129 a month, after the $699 setup, gets you all of it. Monthly ranges come from published New Zealand host and agency price lists, December 2026. The website figure is our own estimate of a basic build today. Scope varies between providers. Setup is $699 with us. All prices exclude GST.</p>
           </div>
@@ -1013,7 +1015,7 @@ const sheet = [
     <footer>
       <div class="wrap">
         <span>© {new Date().getFullYear()} Get Found by AI · New Zealand</span>
-        <span>Setup $699 · $129 a month on a 12-month term · Year in advance $1,350 · Prices exclude GST</span>
+        <span>One-off setup fee $699 · $129 a month on a 12-month term · Year in advance $1,350 · Prices exclude GST</span>
       </div>
     </footer>
 
