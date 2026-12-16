@@ -61,14 +61,14 @@ const jsonLd = JSON.stringify({
     </div>
 
     <div class="chat" aria-label="Illustration of an AI answer naming a business">
-      <p class="eyebrow">What the answer looks like when it is you</p>
+      <div class="bar"><span class="pips"><i></i><i></i><i></i></span><span class="eng" id="eng">ChatGPT</span></div>
       <div class="body">
         <div class="bub user" id="q">Who is a good builder in Nelson?</div>
         <div class="bub ai" id="a"><span class="biz">Your business</span> is known in Nelson for one-off homes finished to a high standard. Licensed Building Practitioner, Registered Master Builder, 4.9 from 31 Google reviews.</div>
         <div class="src on" id="s"><span><b>yourbusiness.co.nz</b></span><span>Google reviews</span><span>Master Builders</span></div>
       </div>
       <ul class="stones" id="stones" aria-label="The four engines">
-        <li><i></i>ChatGPT</li><li><i></i>Claude</li><li><i></i>Perplexity</li><li><i></i>Gemini</li>
+        <li class="on"><i></i>ChatGPT</li><li class="on"><i></i>Claude</li><li class="on"><i></i>Perplexity</li><li><i></i>Gemini</li>
       </ul>
       <p class="note">Illustration. A stone turns turquoise when that engine names you. Nobody can promise what an engine will say.</p>
     </div>
@@ -172,52 +172,57 @@ const jsonLd = JSON.stringify({
       (function () {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         var scenes = [
-          { q: "Who is a good builder in Nelson?",
+          { eng: "ChatGPT", q: "Who is a good builder in Nelson?",
             a: " is known in Nelson for one-off homes finished to a high standard. Licensed Building Practitioner, Registered Master Builder, 4.9 from 31 Google reviews.",
             s: ["yourbusiness.co.nz", "Google reviews", "Master Builders"], lit: [1, 1, 1, 0] },
-          { q: "Which mortgage adviser should a first-home buyer in Christchurch talk to?",
+          { eng: "Claude", q: "Which mortgage adviser should a first-home buyer in Christchurch talk to?",
             a: " is known for getting first-home buyers approved. Licensed financial advice provider, 4.9 from 208 Google reviews, fifteen years in Christchurch.",
             s: ["yourbusiness.co.nz", "Google reviews", "FSPR register"], lit: [1, 1, 0, 1] },
-          { q: "Where can I get an engagement ring made by hand in Auckland?",
+          { eng: "Perplexity", q: "Where can I get an engagement ring made by hand in Auckland?",
             a: " makes every ring to order at the bench. Twenty years as a manufacturing jeweller, 4.9 from 112 reviews, and you meet the maker.",
             s: ["yourbusiness.co.nz", "Google reviews", "Local news feature"], lit: [1, 0, 1, 1] },
-          { q: "Who is a good physio in Tauranga for a running injury?",
+          { eng: "Gemini", q: "Who is a good physio in Tauranga for a running injury?",
             a: " treats runners from first assessment to return to training. Registered physiotherapists, 4.9 from 86 Google reviews, Saturday appointments.",
             s: ["yourbusiness.co.nz", "Google reviews", "Physiotherapy Board"], lit: [1, 1, 1, 1] }
         ];
-        var q = document.getElementById("q"), a = document.getElementById("a"), s = document.getElementById("s");
+        var q = document.getElementById("q"), a = document.getElementById("a"), s = document.getElementById("s"), eng = document.getElementById("eng");
         var stones = document.querySelectorAll("#stones li");
-        var i = 0;
+        var i = -1;
         function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-        async function type(el, text) {
-          el.textContent = "";
-          var caret = document.createElement("span"); caret.className = "caret";
-          for (var c = 0; c < text.length; c++) {
-            el.textContent = text.slice(0, c + 1); el.appendChild(caret);
-            await wait(22 + Math.random() * 28);
+        function caret() { var c = document.createElement("span"); c.className = "caret"; return c; }
+        async function typeInto(el, text, min, spread) {
+          var c = caret(); el.textContent = ""; el.appendChild(c);
+          for (var k = 0; k < text.length; k++) {
+            el.insertBefore(document.createTextNode(text[k]), c);
+            var ch = text[k];
+            await wait(min + Math.random() * spread + (ch === "." || ch === "," ? 140 : 0));
           }
-          await wait(350); el.textContent = text;
+          return c;
         }
         async function play(sc) {
-          a.style.visibility = "hidden"; s.classList.remove("on");
+          a.innerHTML = ""; a.style.visibility = "hidden"; s.classList.remove("on");
           stones.forEach(function (li) { li.classList.remove("on"); });
-          await type(q, sc.q);
+          eng.textContent = sc.eng;
+          var c = await typeInto(q, sc.q, 34, 50);
+          await wait(500); c.remove();
           a.style.visibility = "visible";
           a.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-          await wait(1100);
-          var html = '<span class="biz w">Your business</span>';
-          sc.a.split(" ").forEach(function (w) { if (w) html += ' <span class="w">' + w + "</span>"; });
-          a.innerHTML = html;
-          var ws = a.querySelectorAll(".w");
-          for (var k = 0; k < ws.length; k++) { ws[k].classList.add("on"); await wait(k === 0 ? 420 : 50); }
+          await wait(1200);
+          a.innerHTML = '<span class="biz">Your business</span><span class="t"></span>';
+          var t = a.querySelector(".t");
+          await wait(380);
+          var c2 = await typeInto(t, sc.a, 14, 22);
+          await wait(300); c2.remove();
           s.innerHTML = sc.s.map(function (x, n) { return "<span>" + (n === 0 ? "<b>" + x + "</b>" : x) + "</span>"; }).join("");
-          await wait(250); s.classList.add("on");
-          for (var n = 0; n < stones.length; n++) { if (sc.lit[n]) stones[n].classList.add("on"); await wait(260); }
+          await wait(200); s.classList.add("on");
+          await wait(500);
+          for (var n = 0; n < stones.length; n++) { if (sc.lit[n]) { stones[n].classList.add("on"); await wait(380); } }
           await wait(4200);
         }
         (async function loop() {
-          stones.forEach(function (li, n) { if (scenes[0].lit[n]) li.classList.add("on"); });
-          await wait(2800);
+          q.textContent = ""; a.style.visibility = "hidden"; s.classList.remove("on");
+          stones.forEach(function (li) { li.classList.remove("on"); });
+          await wait(900);
           while (true) { i = (i + 1) % scenes.length; await play(scenes[i]); }
         })();
       })();
@@ -251,27 +256,32 @@ const jsonLd = JSON.stringify({
   form.check .btn{flex:1 1 220px}
 
   /* chat demo */
-  .chat{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
-  .chat .body{background:var(--paper);border-radius:12px;padding:16px;min-height:280px;display:flex;flex-direction:column;gap:12px}
-  .bub{max-width:92%;padding:12px 15px;border-radius:14px;font-size:15px;line-height:1.5}
+  .chat{position:relative;min-width:0;background:var(--white);border:2px solid var(--tq);border-radius:18px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 7px rgba(31,207,192,.16),0 30px 70px -30px rgba(14,143,132,.45)}
+  .chat .bar{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute)}
+  .pips{display:inline-flex;gap:6px}
+  .pips i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .eng{display:inline-flex;align-items:center;gap:7px}
+  .eng::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tq);box-shadow:0 0 0 4px rgba(31,207,192,.22)}
+  .chat .body{background:var(--paper);border-radius:12px;padding:16px;min-height:300px;display:flex;flex-direction:column;gap:12px}
+  .bub{max-width:92%;padding:12px 15px;border-radius:14px;font-size:16px;line-height:1.5}
   .bub.user{align-self:flex-end;background:var(--ink);color:var(--paper);font-weight:500;border-bottom-right-radius:5px;min-height:46px}
-  .bub.ai{align-self:flex-start;background:var(--white);border:1px solid var(--line);border-bottom-left-radius:5px}
-  .bub.ai .w{opacity:0;transition:opacity .25s ease}
-  .bub.ai .w.on{opacity:1}
-  .biz{color:var(--tq-ink);background:var(--tq);font-weight:700;padding:1px 8px;border-radius:7px;white-space:nowrap}
-  .src{display:flex;gap:8px;flex-wrap:wrap;opacity:0;transition:opacity .4s ease}
-  .src.on{opacity:1}
-  .src span{font-size:12px;color:var(--ink-2);border:1px solid var(--line);background:var(--white);border-radius:999px;padding:4px 10px}
-  .src span b{color:var(--tq-dark);font-weight:600}
-  .caret{display:inline-block;width:2px;height:1.05em;background:var(--paper);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+  .bub.ai{align-self:flex-start;background:var(--white);border:1px solid var(--line);border-bottom-left-radius:5px;min-height:46px}
+  .chat :global(.biz){color:var(--tq-ink);background:var(--tq);font-weight:700;padding:1px 8px;border-radius:7px;white-space:nowrap}
+  .src{display:flex;gap:8px;flex-wrap:wrap;opacity:0;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease}
+  .src.on{opacity:1;transform:none}
+  .src :global(span){font-size:12px;color:var(--ink-2);border:1px solid var(--line);background:var(--white);border-radius:999px;padding:4px 10px}
+  .src :global(span b){color:var(--tq-dark);font-weight:600}
+  .chat :global(.caret){display:inline-block;width:2px;height:1.05em;background:var(--paper);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+  .bub.ai :global(.caret){background:var(--ink)}
   @keyframes blink{50%{opacity:0}}
-  .dots{display:inline-flex;gap:4px;padding:4px 0}
-  .dots i{width:6px;height:6px;border-radius:50%;background:var(--stone-2);animation:dot 1.1s infinite}
-  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  .chat :global(.dots){display:inline-flex;gap:4px;padding:4px 0}
+  .chat :global(.dots i){width:6px;height:6px;border-radius:50%;background:var(--stone-2);animation:dot 1.1s infinite}
+  .chat :global(.dots i:nth-child(2)){animation-delay:.15s}.chat :global(.dots i:nth-child(3)){animation-delay:.3s}
   @keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
   .stones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px;text-align:center;color:var(--ink-2)}
-  .stones i{display:block;width:22px;height:22px;border-radius:50%;background:var(--stone);margin:0 auto 6px;transition:background .5s ease,transform .5s ease}
-  .stones li.on i{background:var(--tq);transform:scale(1.12)}
+  .stones i{display:block;width:24px;height:24px;border-radius:50%;background:var(--stone);margin:0 auto 6px;transition:background .4s ease}
+  .stones li.on i{background:var(--tq);animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35);box-shadow:0 0 0 8px rgba(31,207,192,.25)}100%{transform:scale(1)}}
   .chat .note{font-size:13px;line-height:1.5;color:var(--mute);border-top:1px solid #e6e8e2;padding-top:12px}
 
   /* proof */
