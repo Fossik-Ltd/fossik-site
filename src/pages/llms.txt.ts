@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "Fossick is a Nelson, New Zealand company founded in 2026 by Mike Harvey, founder of Yelsa. It works on Generative Engine Optimisation (GEO): shaping a business's website and the facts written about it so that ChatGPT, Claude, Perplexity, Gemini and Google AI Mode name the business in their answers.",
     "",
-    "- Service: website rebuild, hosting on Cloudflare, a full business record in schema, pages that answer customers' questions, weekly tracking of 20 questions across four AI engines, a monthly AI Visibility Report.",
+    "- Service: website rebuild, hosting on Cloudflare, a full business record in schema, pages that answer customers' questions, monthly tracking of 20 questions across four AI engines, a monthly AI Visibility Report.",
     "- Price: $699 + GST setup, then $129 + GST a month on a 12-month term, or $1,350 + GST a year paid up front.",
     "- Free AI check: a business pastes its website address and Fossick asks the four engines about its trade and shows who they name.",
     "- Email: hello@fossick.co.nz",

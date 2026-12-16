@@ -8,7 +8,7 @@ const faqs = [
   { q: "Nobody uses ChatGPT to find a builder.", a: "Your check will show you whether anyone asking today gets your name. If the answer is already yes, we will tell you so." },
   { q: "I already pay for SEO.", a: "Keep it. SEO gets you a blue link. This work gets you read by the engines that write the answer. The check shows whether your SEO spend has reached them." },
   { q: "I don't want my website rebuilt.", a: "Your look, your words and your domain stay yours. We rebuild what the engines read, and you approve every page before it goes live." },
-  { q: "What if it doesn't work?", a: "Nobody can promise an engine's answer. We show you every week where you are named and where you are not, and keep working the gaps. The report is yours whether or not you continue." },
+  { q: "What if it doesn't work?", a: "Nobody can promise an engine's answer. We show you every month where you are named and where you are not, and keep working the gaps. The report is yours whether or not you continue." },
   { q: "Another monthly bill.", a: "One bill covers hosting, security, the site, the tracking and the reports. The whole of it is on this page." },
   { q: "Who are you?", a: "A Nelson company built by the founder of Yelsa, after six months of doing this work for his own business because nobody else could." },
 ];
@@ -91,20 +91,20 @@ const jsonLd = JSON.stringify({
         <li>We rebuild your site so the engines can read it, with a full record of who you are, where you work and what you do.</li>
         <li>We write the pages that answer your customers' questions, in their words.</li>
         <li>We host it on Cloudflare, with nothing for an attacker to log in to.</li>
-        <li>We watch 20 of those questions every week across ChatGPT, Claude, Perplexity and Gemini.</li>
-        <li>We send you one report a month, and give every change three months to settle before the quarterly overhaul.</li>
+        <li>We watch 20 of those questions every month across ChatGPT, Claude, Perplexity and Gemini.</li>
+        <li>We send you the report each month, and give every change three months to settle before the quarterly overhaul.</li>
         <li>You approve. We do the work. Your domain, your content, your site.</li>
       </ol>
     </div>
   </section>
 
-  <section class="weekly wrap cols" id="weekly">
+  <section class="monthly wrap cols" id="monthly">
     <div class="intro">
-      <h2>The Weekly Fossick.</h2>
-      <p>Every week we rummage through the four engines with your customers' real questions and keep what we find. Each engine is a stone. It turns turquoise the week that engine names you. You get the sentence the engine used, and the names it chose instead.</p>
+      <h2>The Monthly Fossick.</h2>
+      <p>Every month we rummage through the four engines with your customers' real questions and keep what we find. Each engine is a stone. It turns turquoise the month that engine names you. You get the sentence the engine used, and the names it chose instead.</p>
     </div>
     <div class="card">
-      <p class="eyebrow">Week 9 · "Who is a good builder in Nelson?"</p>
+      <p class="eyebrow">Month 3 · "Who is a good builder in Nelson?"</p>
       <div class="four">
         <div><span class="st on"></span>ChatGPT<br /><strong>named</strong></div>
         <div><span class="st on"></span>Claude<br /><strong>named</strong></div>
@@ -124,7 +124,7 @@ const jsonLd = JSON.stringify({
       <div>
         <p class="eyebrow">What the $129 covers each month</p>
         <ul class="covers">
-          <li>Weekly tracking of 20 customer questions across four engines</li>
+          <li>Monthly tracking of 20 customer questions across four engines</li>
           <li>A 20-point health check of your site</li>
           <li>One new answer page</li>
           <li>Reviews and listings kept in order</li>
@@ -286,8 +286,8 @@ const jsonLd = JSON.stringify({
   .steps li{display:flex;gap:14px;counter-increment:s}
   .steps li::before{content:counter(s,decimal-leading-zero);font-family:"Source Serif 4",Georgia,serif;color:var(--tq-dark);width:34px;flex:none}
 
-  /* weekly */
-  .weekly{padding:56px 0;align-items:center}
+  /* monthly */
+  .monthly{padding:56px 0;align-items:center}
   .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
   .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center;font-size:14px}
   .st{display:block;width:38px;height:38px;border-radius:50%;background:#c9cfc6;margin:0 auto 8px}
@@ -323,6 +323,6 @@ const jsonLd = JSON.stringify({
     .proof{grid-template-columns:1fr}
     .faq{grid-template-columns:1fr}
     .four,.stones{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .band,.weekly,.founder{padding:44px 0}
+    .band,.monthly,.founder{padding:44px 0}
   }
 </style>
