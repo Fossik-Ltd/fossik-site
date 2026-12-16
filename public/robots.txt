@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fossik.co.nz/sitemap-index.xml
