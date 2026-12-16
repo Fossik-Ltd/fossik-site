@@ -1,0 +1,19 @@
+name: Old-domain redirect
+on: { workflow_dispatch: {} }
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create redirect rule on getfoundbyai.co.nz
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -e
+          H="Authorization: Bearer $CF"
+          ZONE=$(curl -s -H "$H" "https://api.cloudflare.com/client/v4/zones?name=getfoundbyai.co.nz" | jq -r '.result[0].id')
+          echo "zone: ${ZONE:0:6}…"
+          [ "$ZONE" != "null" ] && [ -n "$ZONE" ] || { echo "token cannot read zones"; exit 1; }
+          curl -s -X PUT -H "$H" -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE/rulesets/phases/http_request_dynamic_redirect/entrypoint" \
+            --data '{"rules":[{"action":"redirect","expression":"(http.host eq \"getfoundbyai.co.nz\") or (http.host eq \"www.getfoundbyai.co.nz\")","description":"Get Found by AI is now Fossik","enabled":true,"action_parameters":{"from_value":{"status_code":301,"preserve_query_string":true,"target_url":{"expression":"concat(\"https://fossik.co.nz\", http.request.uri.path)"}}}}]}' \
+            | jq '{success, errors, rules: (.result.rules // [] | length)}'
