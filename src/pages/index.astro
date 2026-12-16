@@ -263,8 +263,9 @@ const sheet = [
 
       /* intention */
       .intent .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
-      .intent blockquote{margin:0;font:800 clamp(2.2rem,5.4vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em}
+      .intent blockquote{margin:0;font:800 clamp(2rem,4.8vw,3.8rem)/1.08 var(--display);letter-spacing:-.03em}
       .intent blockquote{color:var(--text)}
+      .intent blockquote .who{color:var(--teal-3)}
       .hl{background:var(--teal);color:var(--ink);padding:.04em .22em;border-radius:.28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
       .intent figure{margin:0}
       .intent figcaption{margin-top:26px;font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:12px}
@@ -615,7 +616,7 @@ const sheet = [
           <figure class="rv">
             <span class="eyebrow">Higher intention</span>
             <blockquote>
-              By the time they ask AI, the only question left is <span class="hl">who will they choose</span> to work with.
+              By the time they ask AI, the only question left is <span class="who">who will they choose</span> to work with.
             </blockquote>
             <figcaption><span><b>Mike Harvey</b>, founder, Fossik</span></figcaption>
           </figure>
