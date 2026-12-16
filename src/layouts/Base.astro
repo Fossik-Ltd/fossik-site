@@ -1,0 +1,82 @@
+---
+interface Props { title: string; description: string; path?: string; noindex?: boolean; }
+const { title, description, path = "/", noindex = false } = Astro.props;
+const siteUrl = (import.meta.env.SITE || "https://fossick.co.nz").replace(/\/$/, "");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const isPreview = /pages\.dev|github\.io/.test(siteUrl);
+const canonical = `https://fossick.co.nz${path}`;
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(isPreview || noindex) && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Fossick" />
+    <meta property="og:image" content="https://fossick.co.nz/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fossick. Be the one answer." />
+    <meta property="og:locale" content="en_NZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <slot name="head" />
+    <style is:global>
+      :root{--paper:#f4f1ea;--ink:#1c2422;--ink-2:#3f4a47;--mute:#5d6764;--line:#dcdfd8;--stone:#b7bdb3;--stone-2:#9aa39b;--white:#fff;--tq:#1fcfc0;--tq-dark:#0e8f84;--tq-ink:#0b2a27}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+      body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+      a{color:inherit}
+      h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;text-wrap:balance;margin:0;line-height:1.1}
+      p{margin:0}
+      img{max-width:100%;height:auto}
+      .wrap{width:min(1180px,100% - 2*max(20px,env(safe-area-inset-left)));margin-inline:auto}
+      .btn{display:inline-block;font:inherit;font-weight:700;font-size:16px;padding:15px 22px;border:0;border-radius:8px;background:var(--tq);color:var(--tq-ink);text-decoration:none;cursor:pointer}
+      .btn:hover{background:#19bbad}
+      .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tq-dark);outline-offset:2px}
+      .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+      .mark b{font-family:"Source Serif 4",Georgia,serif;font-size:27px;font-weight:600;letter-spacing:-.01em}
+      header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+      header.site nav{display:flex;flex-wrap:wrap;gap:22px 28px;font-weight:500;font-size:15px;color:#4c5653}
+      header.site nav a{text-decoration:none;padding:8px 0;display:inline-block}
+      header.site nav a:hover{color:var(--tq-dark)}
+      footer.site{padding:24px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+      footer.site a{text-decoration:none}
+      @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a href={`${base}/`} class="mark" aria-label="Fossick home">
+          <svg width="64" height="18" viewBox="0 0 64 18" aria-hidden="true"><circle cx="7" cy="10" r="5" fill="#9aa39b"/><circle cx="21" cy="9" r="6" fill="#b7bdb3"/><circle cx="36" cy="10" r="5.5" fill="#1fcfc0"/><circle cx="50" cy="9" r="5" fill="#9aa39b"/><circle cx="60" cy="11" r="3.5" fill="#b7bdb3"/></svg>
+          <b>Fossick</b>
+        </a>
+        <nav aria-label="Main">
+          <a href={`${base}/#how`}>What we do</a>
+          <a href={`${base}/#weekly`}>The Weekly Fossick</a>
+          <a href={`${base}/#price`}>Price</a>
+          <a href={`${base}/#answers`}>Straight answers</a>
+        </nav>
+      </header>
+    </div>
+    <main><slot /></main>
+    <div class="wrap">
+      <footer class="site">
+        <span>Fossick · Nelson, New Zealand · <a href={`${base}/privacy`}>Privacy</a></span>
+        <span>hello@fossick.co.nz</span>
+      </footer>
+    </div>
+    <slot name="end" />
+  </body>
+</html>
