@@ -1,0 +1,213 @@
+---
+// The chat search health check, as a journey: one thing per screen.
+// 1 web address → 2 we found you → 3 name and email → 4 done.
+// Mike, 18 Dec 2026: "it should be like taking them through this journey".
+const siteUrl = (import.meta.env.SITE || "https://fossik.co.nz").replace(/\/$/, "");
+const title = "Your chat search health check | Fossik";
+const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a customer asks for a business like yours. Free, read by a person, in your inbox within two working days.";
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${siteUrl}/free-report`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{--ink:#04161b;--ink-2:#072129;--teal:#1fd8c9;--teal-2:#0fb5a8;--teal-3:#087f77;--mint:#d9fbf7;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.14);
+        --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif}
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;min-height:100dvh;font:17px/1.55 var(--body);color:#fff;background:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+      body::before{content:"";position:fixed;inset:auto -200px -300px;height:620px;background:radial-gradient(closest-side,rgba(31,216,201,.32),transparent);pointer-events:none}
+      a{color:var(--teal)}
+      .top{display:flex;align-items:center;justify-content:space-between;padding:18px max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+      .logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.15rem var(--display);letter-spacing:-.02em}
+      .logo i{width:30px;height:30px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+      .steps{display:flex;gap:6px}.steps b{width:26px;height:4px;border-radius:2px;background:var(--line)}.steps b.on{background:var(--teal)}
+      main{flex:1;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left)) 40px max(20px,env(safe-area-inset-right))}
+      .screen{width:100%;max-width:560px;display:none}.screen.on{display:block;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+      @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      @media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+      .eyebrow{font:700 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+      h1{font:800 clamp(2rem,7vw,3.1rem)/1.04 var(--display);letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+      h1 em{font:400 1em var(--serif);font-style:italic;color:var(--teal)}
+      .sub{color:var(--muted);margin:0 0 26px;font-size:1.05rem;max-width:46ch}
+      label{display:block;margin:0 0 14px}label span{display:block;font:700 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+      input{width:100%;min-width:0;font:500 1.2rem/1.3 var(--body);color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:17px 18px;outline:none;transition:border-color .18s,background .18s}
+      input::placeholder{color:rgba(255,255,255,.3)}input:focus{border-color:var(--teal);background:rgba(255,255,255,.1)}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;font:700 1.05rem/1 var(--body);color:var(--ink);background:var(--teal);border:0;border-radius:999px;padding:19px 26px;cursor:pointer;transition:transform .18s,box-shadow .18s;margin-top:6px}
+      .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(31,216,201,.85)}.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+      .btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--line);margin-top:10px}
+      .note{min-height:1.4em;margin:12px 0 0;color:#ffd7cf;font-size:.95rem}
+      .safe{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+      .found{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;margin:0 0 20px}
+      .found small{display:block;font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+      .found b{display:block;font:800 1.5rem/1.1 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+      .found p{margin:0;color:rgba(255,255,255,.8)}.found .town{margin-top:8px;color:var(--muted);font-size:.92rem}
+      .thinking{display:flex;align-items:center;gap:12px;color:var(--muted);margin:10px 0 0}.thinking i{width:10px;height:10px;border-radius:50%;background:var(--teal);animation:dot 1.1s infinite}.thinking i:nth-child(2){animation-delay:.18s}.thinking i:nth-child(3){animation-delay:.36s}
+      @keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+      .what{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}.what li{display:flex;gap:14px;align-items:flex-start}.what li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--teal);margin-top:7px}
+      .why{border-left:3px solid var(--teal);padding:4px 0 4px 16px;margin:0 0 26px;color:rgba(255,255,255,.85)}
+      footer{padding:0 20px 28px;color:var(--muted);font-size:.84rem;text-align:center}
+      .nojs{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+      [hidden]{display:none!important}
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <a class="logo" href="/" aria-label="Fossik"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04161b" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i>Fossik</a>
+      <div class="steps" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
+    </div>
+    <main>
+      <!-- 1 -->
+      <section class="screen on" id="s1" aria-labelledby="h1">
+        <p class="eyebrow">Step 1 of 3</p>
+        <h1 id="h1">Your chat search <em>health check.</em></h1>
+        <p class="sub">Start with your web address. We take it from there.</p>
+        <form id="f1" novalidate>
+          <label><span>Your web address</span><input name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.co.nz" required autofocus /></label>
+          <button class="btn" type="submit">Find my business</button>
+          <p class="note" role="status" aria-live="polite"></p>
+          <p class="thinking" id="thinking" hidden><i></i><i></i><i></i><span id="thinking-text">Reading your homepage.</span></p>
+        </form>
+        <p class="safe">Free. No sign-up. Nothing changes on your site.</p>
+      </section>
+      <!-- 2 -->
+      <section class="screen" id="s2" aria-labelledby="h2">
+        <p class="eyebrow">Step 2 of 3</p>
+        <h1 id="h2"><span id="h2-found">We found <em>you.</em></span><span id="h2-miss" hidden>We could not <em>read your site.</em></span></h1>
+        <p class="sub" id="sub2">Here is what we read.</p>
+        <div class="found" id="found"><small>Your business</small><b id="f-name"></b><p id="f-line"></p><p class="town" id="f-town"></p></div>
+        <form id="f2fix" hidden novalidate>
+          <label><span>Business name</span><input name="business" type="text" placeholder="Hubbers Flooring" /></label>
+          <label><span>Town</span><input name="city" type="text" placeholder="Richmond" /></label>
+        </form>
+        <p class="why" id="why"></p>
+        <button class="btn" id="yes2" type="button">That's me</button>
+        <p class="safe"><a href="#" id="fix2">Not quite right? Fix it.</a> · <a href="#" id="no2">Different address</a></p>
+        <p class="safe">We read only what your site already shows the public.</p>
+      </section>
+      <!-- 3 -->
+      <section class="screen" id="s3" aria-labelledby="h3">
+        <p class="eyebrow">Step 3 of 3</p>
+        <h1 id="h3">Where do we <em>send it?</em></h1>
+        <p class="sub" id="sub3">Your report is written for your business. Tell us who it is for.</p>
+        <form id="f3" novalidate>
+          <label><span>Your first name</span><input name="name" type="text" autocomplete="given-name" placeholder="Jo" required /></label>
+          <label><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder="jo@yourbusiness.co.nz" required /></label>
+          <label class="nojs"><span>Company site</span><input name="company_site" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button class="btn" type="submit">Send my report</button>
+          <p class="note" role="status" aria-live="polite"></p>
+        </form>
+        <p class="safe">One email, with your report in it. No list, no calls, unless you ask.</p>
+      </section>
+      <!-- 4 -->
+      <section class="screen" id="s4" aria-labelledby="h4">
+        <p class="eyebrow">Done</p>
+        <h1 id="h4">Done. We are asking <em>the engines now.</em></h1>
+        <p class="sub" id="done-sub">Mike reads every report before it goes out. Yours lands within two working days, from hello@fossik.co.nz.</p>
+        <ul class="what">
+          <li id="what1">How many answers named your business, engine by engine, and how far down each answer you first appear.</li>
+          <li>Who the engines named instead, and the websites they took their facts from.</li>
+          <li>How your site reads to an AI engine: a score out of 100, with what needs doing, in order.</li>
+        </ul>
+        <p class="safe">Nothing else happens unless you ask.</p>
+        <p class="safe">Add hello@fossik.co.nz to your contacts so it reaches your inbox. <a href="/">Back to fossik.co.nz</a></p>
+      </section>
+    </main>
+    <footer>Fossik · <a href="mailto:hello@fossik.co.nz">hello@fossik.co.nz</a> · Working with businesses across New Zealand</footer>
+    <script is:inline>
+      (function () {
+        var state = { website: "", business: "", city: "", trade: "", name: "", email: "" };
+        var thinking = document.getElementById("thinking"), thinkingText = document.getElementById("thinking-text"), thinkTimer = null;
+        function think(on) {
+          if (thinkTimer) { clearInterval(thinkTimer); thinkTimer = null; }
+          thinking.hidden = !on;
+          if (!on) return;
+          var lines = ["Reading your homepage.", "Finding your town.", "Nearly there."], i = 0;
+          thinkingText.textContent = lines[0];
+          thinkTimer = setInterval(function () { i = Math.min(i + 1, lines.length - 1); thinkingText.textContent = lines[i]; }, 1400);
+        }
+        function showFound(d) {
+          var miss = !d.ok;
+          document.getElementById("h2-found").hidden = miss; document.getElementById("h2-miss").hidden = !miss;
+          document.getElementById("sub2").textContent = miss ? "Some sites hide from machines. Give us two things and we take it from there." : "Here is what we read.";
+          document.getElementById("found").hidden = miss; document.getElementById("f2fix").hidden = !miss;
+          if (!miss) {
+            document.getElementById("f-name").textContent = d.name || d.host;
+            document.getElementById("f-line").textContent = d.line || "Your home page has no one-line description yet. That is one of the things we check.";
+            document.getElementById("f-town").textContent = (d.town ? d.town + " · " : "") + d.host;
+            state.business = d.name || ""; state.city = d.town || ""; state.trade = d.trade || "";
+            var fix = document.getElementById("f2fix"); fix.business.value = state.business; fix.city.value = state.city;
+          }
+          var why = document.getElementById("why");
+          why.textContent = "Right now, someone in " + (state.city || "your town") + " asking ChatGPT " + (state.trade ? "for a " + state.trade : "who to call") + " gets a short list of names. Your report shows whether you are on it.";
+          why.hidden = miss;
+        }
+        var screens = [1, 2, 3, 4].map(function (n) { return document.getElementById("s" + n); });
+        var bars = document.querySelectorAll(".steps b");
+        function go(n) {
+          screens.forEach(function (s, i) { s.classList.toggle("on", i === n - 1); });
+          bars.forEach(function (b, i) { b.classList.toggle("on", i < Math.min(n, 3)); });
+          window.scrollTo(0, 0);
+          var first = screens[n - 1].querySelector("input");
+          if (first) setTimeout(function () { first.focus(); }, 60);
+        }
+        var f1 = document.getElementById("f1"), n1 = f1.querySelector(".note"), b1 = f1.querySelector("button");
+        f1.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var v = f1.website.value.trim();
+          if (!v) { n1.textContent = "Your web address goes here, like yourbusiness.co.nz."; return; }
+          if (!/^[^\s]+\.[^\s]{2,}$/.test(v.replace(/^https?:\/\//, ""))) { n1.textContent = "That does not look like a web address. Something like yourbusiness.co.nz works."; return; }
+          n1.textContent = ""; b1.disabled = true; think(true);
+          fetch("/api/peek?url=" + encodeURIComponent(v), { headers: { accept: "application/json" } })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              b1.disabled = false; think(false);
+              if (!d.ok && d.site === undefined && /not a web address/.test(d.error || "")) { n1.textContent = d.error; return; }
+              state.website = d.site || (/^https?:\/\//.test(v) ? v : "https://" + v);
+              showFound(d);
+              go(2);
+            })
+            .catch(function () { b1.disabled = false; think(false); n1.textContent = "We could not reach that address. Check the spelling, or email hello@fossik.co.nz."; });
+        });
+        document.getElementById("yes2").addEventListener("click", function () {
+          var fix = document.getElementById("f2fix");
+          if (!fix.hidden) { state.business = fix.business.value.trim(); state.city = fix.city.value.trim(); }
+          document.getElementById("sub3").textContent = "Your report is written for " + (state.business || "your business") + ". Tell us who it is for.";
+          go(3);
+        });
+        document.getElementById("fix2").addEventListener("click", function (ev) { ev.preventDefault(); document.getElementById("f2fix").hidden = false; document.getElementById("f2fix").business.focus(); });
+        document.getElementById("no2").addEventListener("click", function (ev) { ev.preventDefault(); go(1); });
+        var f3 = document.getElementById("f3"), n3 = f3.querySelector(".note"), b3 = f3.querySelector("button");
+        f3.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = f3.name.value.trim(), email = f3.email.value.trim();
+          if (!name) { n3.textContent = "Who should we address it to?"; return; }
+          if (!email) { n3.textContent = "We need an email to send the report to."; return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { n3.textContent = "That email is missing something. Check it and go again."; return; }
+          n3.textContent = ""; b3.disabled = true; b3.textContent = "Sending";
+          fetch("/api/check", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ website: state.website, name: name, email: email, business: state.business, city: state.city, trades: state.trade, company_site: f3.company_site.value }) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              b3.disabled = false; b3.textContent = "Send my report";
+              if (!d.ok) { n3.textContent = d.error || "Something went wrong. Email hello@fossik.co.nz."; return; }
+              document.getElementById("done-sub").textContent = "Mike reads every report before it goes out. Yours lands at " + email + " within two working days, from hello@fossik.co.nz.";
+              if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
+              go(4);
+            })
+            .catch(function () { b3.disabled = false; b3.textContent = "Send my report"; n3.textContent = "We could not send that. Email hello@fossik.co.nz."; });
+        });
+        var pre = new URLSearchParams(location.search).get("url");
+        if (pre) { f1.website.value = pre; }
+      })();
+    </script>
+  </body>
+</html>
