@@ -3,7 +3,7 @@ const siteUrl = (import.meta.env.SITE || "https://fossik.co.nz").replace(/\/$/, 
 const isPreview = /pages\.dev|github\.io/.test(siteUrl);
 const title = "Fossik | When they ask AI, be the answer";
 const description = "Fossik builds and hosts websites for New Zealand businesses worth finding, so that when a customer asks Google or ChatGPT who to choose, you are the answer.";
-const email = "mike@getfoundbyai.co.nz";
+const email = "hello@fossik.co.nz";
 
 const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot", "Claude"];
 
@@ -448,6 +448,19 @@ const sheet = [
       .final .lede{margin:0 auto 34px}
       .final .mail{display:inline-block;margin-top:26px;font:700 clamp(1.1rem,2.6vw,1.5rem)/1.2 var(--display);color:#fff;text-decoration:none;border-bottom:2px solid var(--teal);padding:10px 0 6px}
       .final small{display:block;margin-top:18px;color:rgba(255,255,255,.5);font-size:.86rem}
+      .ask{display:grid;gap:14px;max-width:520px;margin:0 auto;text-align:left}
+      .ask label{display:grid;gap:6px}
+      .ask label span{font:700 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+      .ask input{font:500 1.05rem/1.3 var(--body);color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:14px;padding:15px 18px;width:100%;min-width:0;outline:none;transition:border-color .18s ease,background .18s ease}
+      .ask input::placeholder{color:rgba(255,255,255,.3)}
+      .ask input:focus{border-color:var(--teal);background:rgba(255,255,255,.1)}
+      .ask .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+      .ask .btn{justify-content:center;margin-top:6px}
+      .ask .btn[disabled]{opacity:.6;cursor:wait}
+      .ask .note{margin:0;min-height:1.4em;font-size:.95rem;color:#ffb4a8;text-align:center}
+      .done .thanks{font:700 clamp(1.4rem,3vw,2rem)/1.2 var(--display);color:var(--teal-2);margin:0 0 12px}
+      .done .lede{margin:0 auto}
+      .ask[hidden],.done[hidden]{display:none}
 
       footer{background:var(--ink);color:rgba(255,255,255,.5);border-top:1px solid var(--line-dark);padding:34px 0;font-size:.86rem}
       footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -1000,11 +1013,21 @@ const sheet = [
           <span class="eyebrow rv" style="justify-content:center">Free, in two working days</span>
           <h2 class="rv">Find out what AI says about <em class="s">you.</em></h2>
           <p class="lede rv d1">Send us your web address. We ask the engines the questions your customers ask, and send you what they said. No charge, no obligation.</p>
-          <div class="rv d2">
-            <a class="btn primary" href={`mailto:${email}?subject=Free%20AI%20check&body=My%20web%20address%3A%20`}>Email my web address
+          <form class="ask rv d2" id="ask" method="post" action="/api/check" novalidate>
+            <label><span>Your web address</span><input name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.nz" required /></label>
+            <label><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Jo Bloggs" required /></label>
+            <label><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder="jo@yourbusiness.co.nz" required /></label>
+            <label class="hp" aria-hidden="true"><span>Company site</span><input name="company_site" type="text" tabindex="-1" autocomplete="off" /></label>
+            <button class="btn primary" type="submit">Send me my free check
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <br />
+            </button>
+            <p class="note" role="status" aria-live="polite"></p>
+          </form>
+          <div class="rv d2 done" id="ask-done" hidden>
+            <p class="thanks">Thanks. We are asking the engines now.</p>
+            <p class="lede">Your report comes from hello@fossik.co.nz, within two working days. Nothing else happens unless you ask.</p>
+          </div>
+          <div class="rv d3">
             <a class="mail" href={`mailto:${email}`}>{email}</a>
             <small>Working with businesses across New Zealand</small>
           </div>
@@ -1022,6 +1045,30 @@ const sheet = [
     <script is:inline>
       (function () {
         document.body.classList.remove("no-js");
+
+        // the free check form
+        var ask = document.getElementById("ask");
+        var done = document.getElementById("ask-done");
+        var sent = new URLSearchParams(location.search).get("sent");
+        if (ask && done && sent === "1") { ask.hidden = true; done.hidden = false; }
+        if (ask && done) {
+          ask.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var note = ask.querySelector(".note");
+            var btn = ask.querySelector("button");
+            var data = {};
+            new FormData(ask).forEach(function (v, k) { data[k] = v; });
+            if (!data.website || !data.name || !data.email) { note.textContent = "All three boxes, please."; return; }
+            note.textContent = ""; btn.disabled = true;
+            fetch("/api/check", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(data) })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (d.ok) { ask.hidden = true; done.hidden = false; done.classList.add("in"); }
+                else { note.textContent = d.error || "Something went wrong. Email hello@fossik.co.nz."; btn.disabled = false; }
+              })
+              .catch(function () { note.textContent = "We could not send that. Email hello@fossik.co.nz."; btn.disabled = false; });
+          });
+        }
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         // reveal on scroll
