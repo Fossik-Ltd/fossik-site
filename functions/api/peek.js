@@ -6,10 +6,23 @@
  */
 const TIMEOUT = 6000;
 
-export async function onRequestGet({ request }) {
+const KNOWN = "https://admin.yelsa.co.nz/api/internal/fossik/known";
+
+/** Does the engine room already hold a report for this site? Read only; a
+ *  miss or a slow answer just means "not known", the form carries on. */
+async function known(env, site) {
+  if (!env || !env.FOSSIK_INTAKE_KEY) return {};
+  try {
+    const res = await fetch(KNOWN + "?url=" + encodeURIComponent(site), { headers: { authorization: `Bearer ${env.FOSSIK_INTAKE_KEY}`, accept: "application/json" }, signal: AbortSignal.timeout(4000) });
+    const d = await res.json();
+    return d && d.ok && d.known ? { known: true, lastReportAt: d.lastReportAt || null, reportCount: d.reportCount || 1 } : {};
+  } catch { return {}; }
+}
+
+export async function onRequestGet({ request, env }) {
   const u = new URL(request.url).searchParams.get("url") || "";
   const demo = demoFor(u);
-  if (demo) return json({ ok: true, site: `https://${demo.host}`, host: demo.host, name: demo.name, line: demo.line, town: demo.town, trade: demo.trade, demo: true });
+  if (demo) return json({ ok: true, site: `https://${demo.host}`, host: demo.host, name: demo.name, line: demo.line, town: demo.town, trade: demo.trade, demo: true, ...(demo.known ? { known: true, lastReportAt: new Date(Date.now() - 9 * 24 * 3600 * 1000).toISOString(), reportCount: 1 } : {}) });
   const site = normalise(u);
   if (!site) return json({ ok: false, error: "That is not a web address. Type it like hubbers-flooring.co.nz." }, 400);
   let html = "";
@@ -44,7 +57,7 @@ export async function onRequestGet({ request }) {
   const TRADES = ["plumber", "builder", "building company", "home builder", "electrician", "roofer", "painter", "flooring", "carpet", "landscaper", "arborist", "mortgage adviser", "mortgage broker", "accountant", "lawyer", "dentist", "physio", "chiropractor", "vet", "real estate agent", "signwriter", "signage", "printer", "mechanic", "panel beater", "glazier", "tiler", "plasterer", "joiner", "cabinet maker", "kitchen", "bathroom", "architect", "surveyor", "drainlayer", "gasfitter", "locksmith", "cleaner", "florist", "cafe", "restaurant", "bakery", "butcher", "jeweller", "optometrist", "pharmacy", "hairdresser", "barber", "beauty", "gym", "personal trainer", "photographer", "wedding", "funeral", "removals", "storage", "fencing", "concrete", "excavation", "earthmoving", "scaffolding", "insulation", "heat pump", "solar", "pool", "spa", "curtains", "blinds", "furniture", "bed", "mattress"];
   const low = text.toLowerCase();
   const trade = TRADES.map((t) => [t, (low.match(new RegExp(`\\b${t}s?\\b`, "g")) || []).length]).filter((x) => x[1] >= 2).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
-  return json({ ok: true, site, host: host(site), name: name.slice(0, 80), line: line.slice(0, 160), town, trade });
+  return json({ ok: true, site, host: host(site), name: name.slice(0, 80), line: line.slice(0, 160), town, trade, ...(await known(env, site)) });
 }
 
 function normalise(input) {

@@ -4,7 +4,7 @@
 // Mike, 18 Dec 2026: "it should be like taking them through this journey".
 const siteUrl = (import.meta.env.SITE || "https://fossik.co.nz").replace(/\/$/, "");
 const title = "Your chat search health check | Fossik";
-const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a customer asks for a business like yours. Free, read by a person, in your inbox within two working days.";
+const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a customer asks for a business like yours. Free, read by a person, in your inbox within 24 hours.";
 ---
 <!doctype html>
 <html lang="en-NZ">
@@ -126,7 +126,7 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
       <section class="screen" id="s4" aria-labelledby="h4">
         <p class="eyebrow">Done</p>
         <h1 id="h4">Done. We are asking <em>the engines now.</em></h1>
-        <p class="sub" id="done-sub">Yours lands within two working days, from hello@fossik.co.nz. A person reads it before it goes out.</p>
+        <p class="sub" id="done-sub">Yours lands within 24 hours, from hello@fossik.co.nz. A person reads it before it goes out.</p>
         <ul class="what">
           <li id="what1">How many answers named your business, engine by engine, and how far down each answer you first appear.</li>
           <li>Who the engines named instead, and the websites they took their facts from.</li>
@@ -180,7 +180,7 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           var v = f1.website.value.trim();
           if (!v) { n1.textContent = "Your web address goes here, like yourbusiness.co.nz."; return; }
           if (!/^[^\s]+\.[^\s]{2,}$/.test(v.replace(/^https?:\/\//, ""))) { n1.textContent = "That does not look like a web address. Something like yourbusiness.co.nz works."; return; }
-          n1.textContent = ""; b1.disabled = true; think(true);
+          n1.textContent = ""; b1.disabled = true; think(true); state.want = "";
           fetch("/api/peek?url=" + encodeURIComponent(v), { headers: { accept: "application/json" } })
             .then(function (r) { return r.json(); })
             .then(function (d) {
@@ -188,6 +188,11 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
               if (!d.ok && d.site === undefined && /not a web address/.test(d.error || "")) { n1.textContent = d.error; return; }
               state.website = d.site || (/^https?:\/\//.test(v) ? v : "https://" + v);
               showFound(d);
+              if (d.known) {
+                document.getElementById("met-sub").textContent = "We sent " + (state.business || "you") + " a report on " + niceDate(d.lastReportAt) + ". Would you like a copy, or an updated one?";
+                go(5);
+                return;
+              }
               go(2);
             })
             .catch(function () { b1.disabled = false; think(false); n1.textContent = "We could not reach that address. Check the spelling, or email hello@fossik.co.nz."; });
@@ -209,7 +214,7 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { n3.textContent = "That email is missing something. Check it and go again."; return; }
           n3.textContent = ""; b3.disabled = true; b3.textContent = "Sending";
           state.name = name; state.email = email;
-          send("", function () { b3.disabled = false; b3.textContent = "Send my report"; }, n3);
+          send(state.want || "", function () { b3.disabled = false; b3.textContent = state.want === "copy" ? "Send my copy" : "Send my report"; }, n3);
         });
         function niceDate(iso) {
           try { return new Date(iso).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "Pacific/Auckland" }); } catch (e) { return "earlier"; }
@@ -218,12 +223,12 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           var h4 = document.getElementById("h4"), sub = document.getElementById("done-sub");
           if (want === "copy") {
             h4.innerHTML = "Done. Your copy is <em>on its way.</em>";
-            sub.textContent = "Your copy lands at " + state.email.toLowerCase() + " within a working day, from hello@fossik.co.nz.";
+            sub.textContent = "Your copy lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz.";
           } else if (want === "update") {
             h4.innerHTML = "Done. We are asking <em>the engines again.</em>";
-            sub.textContent = "Your updated report lands at " + state.email.toLowerCase() + " within two working days, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ". A person reads it before it goes out.";
+            sub.textContent = "Your updated report lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ". A person reads it before it goes out.";
           } else {
-            sub.textContent = "Yours lands at " + state.email.toLowerCase() + " within two working days, from hello@fossik.co.nz. A person reads it before it goes out.";
+            sub.textContent = "Yours lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. A person reads it before it goes out.";
           }
           if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
           go(4);
@@ -247,8 +252,10 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
         ["copy", "update"].forEach(function (want) {
           var b = document.getElementById("want-" + want);
           b.addEventListener("click", function () {
-            var label = b.textContent; b.disabled = true; b.textContent = "Sending"; metNote.textContent = "";
-            send(want, function () { b.disabled = false; b.textContent = label; }, metNote);
+            state.want = want;
+            document.getElementById("sub3").textContent = want === "copy" ? "Your copy of the " + (state.business || "") + " report. Tell us who it is for." : "Your updated report for " + (state.business || "your business") + ". Tell us who it is for.";
+            b3.textContent = want === "copy" ? "Send my copy" : "Send my report";
+            go(3);
           });
         });
         var pre = new URLSearchParams(location.search).get("url");
