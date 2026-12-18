@@ -126,7 +126,7 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
       <section class="screen" id="s4" aria-labelledby="h4">
         <p class="eyebrow">Done</p>
         <h1 id="h4">Done. We are asking <em>the engines now.</em></h1>
-        <p class="sub" id="done-sub">Mike reads every report before it goes out. Yours lands within two working days, from hello@fossik.co.nz.</p>
+        <p class="sub" id="done-sub">Yours lands within two working days, from hello@fossik.co.nz. A person reads it before it goes out.</p>
         <ul class="what">
           <li id="what1">How many answers named your business, engine by engine, and how far down each answer you first appear.</li>
           <li>Who the engines named instead, and the websites they took their facts from.</li>
@@ -218,12 +218,12 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           var h4 = document.getElementById("h4"), sub = document.getElementById("done-sub");
           if (want === "copy") {
             h4.innerHTML = "Done. Your copy is <em>on its way.</em>";
-            sub.textContent = "Mike sends it to " + state.email + " himself, within a working day, from hello@fossik.co.nz.";
+            sub.textContent = "Your copy lands at " + state.email.toLowerCase() + " within a working day, from hello@fossik.co.nz.";
           } else if (want === "update") {
             h4.innerHTML = "Done. We are asking <em>the engines again.</em>";
-            sub.textContent = "Mike reads every report before it goes out. Your updated one lands at " + state.email + " within two working days, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ".";
+            sub.textContent = "Your updated report lands at " + state.email.toLowerCase() + " within two working days, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ". A person reads it before it goes out.";
           } else {
-            sub.textContent = "Mike reads every report before it goes out. Yours lands at " + state.email + " within two working days, from hello@fossik.co.nz.";
+            sub.textContent = "Yours lands at " + state.email.toLowerCase() + " within two working days, from hello@fossik.co.nz. A person reads it before it goes out.";
           }
           if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
           go(4);
