@@ -29,13 +29,13 @@ export async function onRequestPost({ request, env }) {
     res = await fetch(ADMIN, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${env.FOSSIK_INTAKE_KEY}`, "x-forwarded-for": ip },
-      body: JSON.stringify({ website: body.website, name: body.name, email: body.email, business: body.business, phone: body.phone, trades: body.trades, city: body.city, notes: body.notes }),
+      body: JSON.stringify({ website: body.website, name: body.name, email: body.email, business: body.business, phone: body.phone, trades: body.trades, city: body.city, notes: body.notes, want: body.want }),
     });
   } catch {
     return answer(request, { ok: false, error: "We could not reach the engine room. Email hello@fossik.co.nz." }, 502);
   }
   const data = await res.json().catch(() => ({ ok: false, error: "Something went wrong. Email hello@fossik.co.nz." }));
-  return answer(request, { ok: Boolean(data.ok), error: data.error }, res.ok ? 200 : res.status);
+  return answer(request, { ok: Boolean(data.ok), error: data.error, known: Boolean(data.known), want: data.want || "", lastReportAt: data.lastReportAt || null, reportCount: data.reportCount || 0 }, res.ok ? 200 : res.status);
 }
 
 function answer(request, data, status) {
