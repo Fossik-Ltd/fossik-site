@@ -58,7 +58,9 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
       footer{padding:0 20px 28px;color:var(--muted);font-size:.84rem;text-align:center}
       .nojs{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
       [hidden]{display:none!important}
-    </style>
+          .choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+      .btn.alt { background: transparent; color: var(--teal, #1dd3c0); border: 1.5px solid currentColor; box-shadow: none; }
+</style>
   </head>
   <body>
     <div class="top">
@@ -108,6 +110,18 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
         </form>
         <p class="safe">One email, with your report in it. No list, no calls, unless you ask.</p>
       </section>
+      <!-- 5: we have met before -->
+      <section class="screen" id="s5" aria-labelledby="h5">
+        <p class="eyebrow">We have met</p>
+        <h1 id="h5">You already have a report <em>from us.</em></h1>
+        <p class="sub" id="met-sub">We sent one on that date. Would you like a copy, or an updated one?</p>
+        <div class="choices">
+          <button class="btn" type="button" id="want-update">Send me an updated report</button>
+          <button class="btn alt" type="button" id="want-copy">Send me a copy</button>
+        </div>
+        <p class="note" id="met-note" role="status" aria-live="polite"></p>
+        <p class="safe">An updated report asks the engines again today, so you can see what moved. A copy is the one you had.</p>
+      </section>
       <!-- 4 -->
       <section class="screen" id="s4" aria-labelledby="h4">
         <p class="eyebrow">Done</p>
@@ -151,13 +165,13 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           why.textContent = "Right now, someone in " + (state.city || "your town") + " asking ChatGPT " + (state.trade ? "for a " + state.trade : "who to call") + " gets a short list of names. Your report shows whether you are on it.";
           why.hidden = miss;
         }
-        var screens = [1, 2, 3, 4].map(function (n) { return document.getElementById("s" + n); });
+        var screens = [1, 2, 3, 4, 5].map(function (n) { return document.getElementById("s" + n); });
         var bars = document.querySelectorAll(".steps b");
         function go(n) {
-          screens.forEach(function (s, i) { s.classList.toggle("on", i === n - 1); });
+          screens.forEach(function (s) { s.classList.toggle("on", s.id === "s" + n); });
           bars.forEach(function (b, i) { b.classList.toggle("on", i < Math.min(n, 3)); });
           window.scrollTo(0, 0);
-          var first = screens[n - 1].querySelector("input");
+          var first = document.getElementById("s" + n).querySelector("input");
           if (first) setTimeout(function () { first.focus(); }, 60);
         }
         var f1 = document.getElementById("f1"), n1 = f1.querySelector(".note"), b1 = f1.querySelector("button");
@@ -194,16 +208,48 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           if (!email) { n3.textContent = "We need an email to send the report to."; return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { n3.textContent = "That email is missing something. Check it and go again."; return; }
           n3.textContent = ""; b3.disabled = true; b3.textContent = "Sending";
-          fetch("/api/check", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ website: state.website, name: name, email: email, business: state.business, city: state.city, trades: state.trade, company_site: f3.company_site.value }) })
+          state.name = name; state.email = email;
+          send("", function () { b3.disabled = false; b3.textContent = "Send my report"; }, n3);
+        });
+        function niceDate(iso) {
+          try { return new Date(iso).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "Pacific/Auckland" }); } catch (e) { return "earlier"; }
+        }
+        function finish(want, d) {
+          var h4 = document.getElementById("h4"), sub = document.getElementById("done-sub");
+          if (want === "copy") {
+            h4.innerHTML = "Done. Your copy is <em>on its way.</em>";
+            sub.textContent = "Mike sends it to " + state.email + " himself, within a working day, from hello@fossik.co.nz.";
+          } else if (want === "update") {
+            h4.innerHTML = "Done. We are asking <em>the engines again.</em>";
+            sub.textContent = "Mike reads every report before it goes out. Your updated one lands at " + state.email + " within two working days, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ".";
+          } else {
+            sub.textContent = "Mike reads every report before it goes out. Yours lands at " + state.email + " within two working days, from hello@fossik.co.nz.";
+          }
+          if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
+          go(4);
+        }
+        function send(want, done, noteEl) {
+          fetch("/api/check", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ website: state.website, name: state.name, email: state.email, business: state.business, city: state.city, trades: state.trade, want: want, company_site: f3.company_site.value }) })
             .then(function (r) { return r.json(); })
             .then(function (d) {
-              b3.disabled = false; b3.textContent = "Send my report";
-              if (!d.ok) { n3.textContent = d.error || "Something went wrong. Email hello@fossik.co.nz."; return; }
-              document.getElementById("done-sub").textContent = "Mike reads every report before it goes out. Yours lands at " + email + " within two working days, from hello@fossik.co.nz.";
-              if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
-              go(4);
+              done();
+              if (!d.ok) { noteEl.textContent = d.error || "Something went wrong. Email hello@fossik.co.nz."; return; }
+              if (d.known && !d.want) {
+                document.getElementById("met-sub").textContent = "We sent " + (state.business || "you") + " a report on " + niceDate(d.lastReportAt) + ". Would you like a copy, or an updated one?";
+                go(5);
+                return;
+              }
+              finish(d.want || "", d);
             })
-            .catch(function () { b3.disabled = false; b3.textContent = "Send my report"; n3.textContent = "We could not send that. Email hello@fossik.co.nz."; });
+            .catch(function () { done(); noteEl.textContent = "We could not send that. Email hello@fossik.co.nz."; });
+        }
+        var metNote = document.getElementById("met-note");
+        ["copy", "update"].forEach(function (want) {
+          var b = document.getElementById("want-" + want);
+          b.addEventListener("click", function () {
+            var label = b.textContent; b.disabled = true; b.textContent = "Sending"; metNote.textContent = "";
+            send(want, function () { b.disabled = false; b.textContent = label; }, metNote);
+          });
         });
         var pre = new URLSearchParams(location.search).get("url");
         if (pre) { f1.website.value = pre; }
