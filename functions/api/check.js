@@ -6,6 +6,8 @@
  */
 const ADMIN = "https://admin.yelsa.co.nz/api/internal/fossik/intake";
 
+import { demoFor } from "./peek.js";
+
 export async function onRequestPost({ request, env }) {
   const type = request.headers.get("content-type") || "";
   let body = {};
@@ -21,6 +23,14 @@ export async function onRequestPost({ request, env }) {
   }
   // The hidden field only a machine fills in.
   if (body.company_site) return answer(request, { ok: true }, 200);
+  // The demo addresses: the whole journey, nothing stored, nobody mailed.
+  const demo = demoFor(body.website);
+  if (demo) {
+    const want = body.want === "copy" || body.want === "update" ? body.want : "";
+    const lastReportAt = new Date(Date.now() - 9 * 24 * 3600 * 1000).toISOString();
+    if (demo.known) return answer(request, { ok: true, known: true, want, lastReportAt, reportCount: 1, demo: true }, 200);
+    return answer(request, { ok: true, known: false, want: "", lastReportAt: null, reportCount: 0, demo: true }, 200);
+  }
   if (!env.FOSSIK_INTAKE_KEY) return answer(request, { ok: false, error: "The form is not switched on yet. Email hello@fossik.co.nz." }, 503);
 
   const ip = request.headers.get("cf-connecting-ip") || "";

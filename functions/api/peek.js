@@ -8,6 +8,8 @@ const TIMEOUT = 6000;
 
 export async function onRequestGet({ request }) {
   const u = new URL(request.url).searchParams.get("url") || "";
+  const demo = demoFor(u);
+  if (demo) return json({ ok: true, site: `https://${demo.host}`, host: demo.host, name: demo.name, line: demo.line, town: demo.town, trade: demo.trade, demo: true });
   const site = normalise(u);
   if (!site) return json({ ok: false, error: "That is not a web address. Type it like hubbers-flooring.co.nz." }, 400);
   let html = "";
@@ -54,3 +56,16 @@ function normalise(input) {
 const host = (s) => { try { return new URL(s).hostname.replace(/^www\./, ""); } catch { return s; } };
 const clean = (s) => String(s).replace(/&amp;/g, "&").replace(/&#0*39;|&apos;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const json = (data, status) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+/**
+ * Two addresses that walk the journey with nothing stored and nobody mailed
+ * (Mike, 18 Dec 2026: "test words... pre-programmed in the back"):
+ *   demo.fossik.co.nz   a first-time business
+ *   again.fossik.co.nz  a business that already has a report
+ */
+export function demoFor(input) {
+  const h = String(input || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  if (h === "demo.fossik.co.nz") return { host: h, name: "Harbour Lights Plumbing", line: "Plumbing, gas fitting and hot water, across Nelson and Tasman since 2009.", town: "Nelson", trade: "plumber", known: false };
+  if (h === "again.fossik.co.nz") return { host: h, name: "Harbour Lights Plumbing", line: "Plumbing, gas fitting and hot water, across Nelson and Tasman since 2009.", town: "Nelson", trade: "plumber", known: true };
+  return null;
+}
