@@ -81,7 +81,7 @@ const sheet = [
     <style is:global>
       :root{
         --ink:#04161b;--ink-2:#072129;--ink-3:#0c2f38;
-        --teal:#1fd8c9;--teal-2:#0fb5a8;--teal-3:#087f77;--mint:#d9fbf7;--foam:#eefcfa;
+        --teal:#1fd8c9;--teal-2:#0fb5a8;--teal-3:#087f77;--blue:#4ab9ff;--blue-ink:#1283f0;--mint:#d9fbf7;--foam:#eefcfa;
         --paper:#f6fbfa;--white:#fff;--text:#0a1e23;--muted:#56696d;--line:#dcebe9;--line-dark:rgba(255,255,255,.1);
         --warm:#ffc46b;
         --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;
@@ -267,6 +267,11 @@ const sheet = [
       .intent blockquote{color:var(--text)}
       .intent blockquote .who{color:var(--ink);padding:0 .06em;background:linear-gradient(transparent 56%,var(--teal) 56%,var(--teal) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:0 0 28px rgba(31,216,201,.35)}
       .hl{color:var(--teal);text-shadow:0 0 30px rgba(31,216,201,.45)}
+      /* "blue link" is the old world: every mention wears a zesty luminous blue (Mike, 19 Dec 2026). */
+      .bl{color:var(--blue-ink);font-weight:600;white-space:nowrap}
+      .dark .bl,.now .bl{color:var(--blue);text-shadow:0 0 22px rgba(74,185,255,.5)}
+      .method .lede{max-width:46ch;line-height:1.75}
+      .method .lede+.lede{margin-top:14px}
       .intent figure{margin:0}
       .intent figcaption{margin-top:26px;font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:12px}
       .intent figcaption::before{content:"";width:36px;height:2px;background:var(--teal);border-radius:2px;flex:none}
@@ -500,7 +505,7 @@ const sheet = [
           <div>
             <span class="eyebrow">Chat search specialists · AI search · GEO</span>
             <h1>Ask ChatGPT who the best builder in Nelson is. <em class="s">See if it says you.</em></h1>
-            <p class="catch">Your SEO was built for a world where people typed three words and clicked a blue link. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
+            <p class="catch">Your SEO was built for a world where people typed three words and clicked a <span class="bl">blue link</span>. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
             <div class="cta">
               <a class="btn primary" href="/free-report">Get my free report
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -573,7 +578,7 @@ const sheet = [
                 <div class="res"><i style="width:70%"></i><u></u><u></u></div>
                 <div class="res"><i style="width:55%"></i><u></u><u></u></div>
               </div>
-              <p class="cap">Three words, ten blue links, and a fight for the top spot.</p>
+              <p class="cap">Three words, ten <span class="bl">blue links</span>, and a fight for the top spot.</p>
             </div>
             <div class="arrow rv d1" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
@@ -590,7 +595,7 @@ const sheet = [
             <div>
               <small>SEO</small>
               <b>Search Engine Optimisation</b>
-              <p>Gets you onto a list of links. Built for the blue-link years.</p>
+              <p>Gets you onto a list of links. Built for the <span class="bl">blue-link</span> years.</p>
             </div>
             <div class="on">
               <small>GEO · our specialty</small>
@@ -663,7 +668,10 @@ const sheet = [
               <span class="eyebrow rv">How it works</span>
               <h2 class="rv">An AI engine names a business it can <em class="s">read, understand and check.</em></h2>
             </div>
-            <p class="lede rv d1">That is three jobs, and a website built for the blue-link world was built for none of them. We do all three as groundwork. Then we measure, review and improve, every month, every quarter and across the year.</p>
+            <div class="rv d1">
+              <p class="lede">That is three jobs. A website built for the <span class="bl">blue-link</span> world was built for none of them.</p>
+              <p class="lede">We do all three as groundwork. Then we measure, review and improve: every month, every quarter, across the year.</p>
+            </div>
           </div>
 
           <div class="phase">
