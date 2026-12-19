@@ -248,7 +248,10 @@ const sheet = [
       .hero .engines span{font:700 clamp(1.05rem,1.5vw,1.3rem)/1 var(--display);color:rgba(255,255,255,.92);letter-spacing:-.015em}
 
       /* then / now */
-      .shift h2{max-width:17ch;margin-bottom:20px}
+      .shift h2{max-width:19ch;margin-bottom:24px}
+      .shift h2 .l1{display:block;font-size:.5em;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--muted);margin-bottom:.6em;max-width:34ch}
+      .shift h2 .l2{display:block}
+      .shift h2 em.s{color:var(--teal-3)}
       .ways{max-width:60ch;margin:0}
       .way{margin:0;padding:14px 0 14px 18px;border-left:2px solid var(--line);font-size:clamp(1.02rem,1.5vw,1.18rem);line-height:1.6;color:var(--muted)}
       .way .tag{font-weight:700;color:var(--text)}
@@ -630,7 +633,7 @@ const sheet = [
       <section class="shift" id="shift">
         <div class="wrap">
           <span class="eyebrow rv">What changed</span>
-          <h2 class="rv">Search is no longer a list of <span class="bl">blue links</span>. It is a warm recommendation from a chatbot.</h2>
+          <h2 class="rv"><span class="l1">Time-poor people don't want a list of <span class="bl">blue links</span>.</span><span class="l2">The future is a <em class="s">warm recommendation</em> from a chatbot.</span></h2>
           <div class="ways rv d1">
             <p class="way old"><strong class="tag">The old way:</strong> search, scan pages of <span class="bl">blue links</span>, visit website after website, go back and forth, compare.</p>
             <p class="way new"><strong class="tag">The new way:</strong> ask ChatGPT, and it does all of that for you and gives you an answer.</p>
