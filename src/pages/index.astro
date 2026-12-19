@@ -158,7 +158,7 @@ const sheet = [
       .bub.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.9);border-bottom-left-radius:6px}
       .bub.ai .w{opacity:0;transition:opacity .25s ease}
       .bub.ai .w.on{opacity:1}
-      .bub.ai .biz{color:var(--ink);background:var(--teal);font-weight:700;padding:1px 8px;border-radius:7px;white-space:nowrap}
+      .bub.ai .biz{color:var(--ink);background:var(--teal);font-weight:800;font-size:1.06em;padding:2px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 0 0 2px rgba(31,216,201,.25),0 0 26px rgba(31,216,201,.55);letter-spacing:.01em}
       .src{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;opacity:0;transition:opacity .4s ease}
       .src.on{opacity:1}
       .src span{font-size:.74rem;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 10px}
@@ -268,8 +268,8 @@ const sheet = [
       .intent blockquote .who{color:var(--ink);padding:0 .06em;background:linear-gradient(transparent 56%,var(--teal) 56%,var(--teal) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:0 0 28px rgba(31,216,201,.35)}
       .hl{color:var(--teal);text-shadow:0 0 30px rgba(31,216,201,.45)}
       /* "blue link" is the old world: every mention wears a zesty luminous blue (Mike, 19 Dec 2026). */
-      .bl{color:var(--blue-ink);font-weight:600;white-space:nowrap}
-      .dark .bl,.now .bl{color:var(--blue);text-shadow:0 0 22px rgba(74,185,255,.5)}
+      .bl{color:var(--blue-ink);font-weight:inherit;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:currentColor}
+      .dark .bl,.now .bl{color:var(--blue);text-shadow:0 0 18px rgba(74,185,255,.4)}
       .method .lede{max-width:46ch;line-height:1.75}
       .method .lede+.lede{margin-top:14px}
       .intent figure{margin:0}
@@ -507,7 +507,7 @@ const sheet = [
           <div>
             <span class="eyebrow">Chat search specialists · AI search · GEO</span>
             <h1>Ask ChatGPT who the best in your trade is, locally. <em class="s">See if it says you.</em></h1>
-            <p class="catch">Your SEO was built for a world where people typed three words and clicked a <span class="bl">blue link</span>. Now they ask a question and get one answer. <strong>We build your site so you are that answer, on Google and in AI.</strong></p>
+            <p class="catch"><strong>Let chat search include you in the conversation.</strong> People now ask ChatGPT where they used to ask <span class="bl">Google search</span>. Instead of ten <span class="bl">blue links</span>, they get one answer. We build your site so you are that answer, on Google and in AI.</p>
             <div class="cta">
               <a class="btn primary" href="/free-report">Get my free report
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -604,7 +604,7 @@ const sheet = [
               <b>Generative Engine Optimisation</b>
               <p>Gets you named in the answer. Built for how people ask now.</p>
             </div>
-            <p class="both">We specialise in GEO. The SEO comes with it: the same groundwork is what ordinary Google search rewards too.</p>
+            <p class="both">We specialise in GEO. The SEO comes with it: the same groundwork is what ordinary <span class="bl">Google search</span> rewards too.</p>
           </div>
         </div>
       </section>
@@ -619,7 +619,7 @@ const sheet = [
           </div>
           <div class="stat rv d1">
             <b>68<small>%</small></b>
-            <p>of Google searches in the US now end without a click on any website. The answer is on the page.</p>
+            <p>of <span class="bl">Google searches</span> in the US now end without a click on any website. The answer is on the page.</p>
             <cite>SparkToro, June 2026</cite>
           </div>
           <div class="stat rv d2">
@@ -860,7 +860,7 @@ const sheet = [
             <li class="rv"><b>Google and listings in line</b><span>Your Google Business Profile and directory listings brought into step with your site.</span></li>
             <li class="rv d1"><b>Pages that answer questions</b><span>The questions your customers ask, answered in your words, with your prices where you want them.</span></li>
             <li class="rv d2"><b>Buttons in the right place</b><span>We watch how visitors use your site and keep adjusting it, so calling you is the easy next step.</span></li>
-            <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes is what ordinary Google search rewards too.</span></li>
+            <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes is what ordinary <span class="bl">Google search</span> rewards too.</span></li>
             <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
             <li class="rv d2"><b>You own it</b><span>Your domain, your content and your site are yours. When the term ends, you can take them with you.</span></li>
           </ul>
@@ -1102,9 +1102,9 @@ const sheet = [
           { q: "Who is a good builder in Wellington for a high-end home?",
             a: " is known in Wellington for architecturally designed homes. Registered Master Builder, 4.9 from 31 Google reviews, building since 2011.",
             s: ["yourbusiness.co.nz", "Google reviews", "Master Builders"] },
-          { q: "Where can I get an engagement ring made by hand in Auckland?",
-            a: " makes every ring to order at the bench. Twenty years as a manufacturing jeweller, 4.9 from 112 reviews, and you meet the maker.",
-            s: ["yourbusiness.co.nz", "Google reviews", "Local news feature"] },
+          { q: "Who is the best accountant in Auckland for a smaller business?",
+            a: " works with owner-operated businesses across Auckland. Chartered Accountant, 4.9 from 86 Google reviews, twenty years in practice.",
+            s: ["yourbusiness.co.nz", "Google reviews", "CA ANZ register"] },
           { q: "Which mortgage adviser should a first-home buyer in Christchurch talk to?",
             a: " is known for getting first-home buyers approved. Licensed financial advice provider, 4.9 from 208 Google reviews, fifteen years in Christchurch.",
             s: ["yourbusiness.co.nz", "Google reviews", "FSPR"] }
