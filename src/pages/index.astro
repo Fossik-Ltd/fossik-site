@@ -10,7 +10,8 @@ const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot",
 const faqs = [
   { q: "What is GEO?", a: "GEO stands for Generative Engine Optimisation. SEO gets you onto a list of links. GEO gets you named in the answer. It means shaping your website and everything written about you so that AI engines such as ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude mention you and cite you." },
   { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this covers that groundwork and adds the AI work." },
-  { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
+  { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. If you leave, you take your site and your domain with you." },
+  { q: "Can I cancel, or get a refund?", a: "Yes. The monthly plan can be stopped at any time. If you paid the year in advance and change your mind, we refund the months you have not used. The one-off setup fee pays for building your site and is not refundable. Your first month after launch is free, so a year with us is thirteen months." },
   { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
 ];
 
@@ -445,7 +446,10 @@ const sheet = [
       .pcard .magic{font:500 .98rem/1.45 var(--body);color:rgba(255,255,255,.75);margin:0 0 26px;max-width:30ch}
       .pcard .big{font:800 clamp(4.6rem,11vw,7.4rem)/.86 var(--display);letter-spacing:-.06em;color:var(--teal)}
       .pcard .per{font:600 1.1rem/1.3 var(--body);color:rgba(255,255,255,.8)}
-      .pcard .terms{margin:22px 0 26px;color:rgba(255,255,255,.7);font-size:.98rem}
+      .pcard .terms{margin:18px 0 0;color:rgba(255,255,255,.7);font-size:.98rem}
+      .pcard .terms+.terms{margin-top:10px}
+      .pcard .terms.bonus{color:#fff}.pcard .terms.bonus strong{color:var(--teal)}
+      .pcard .terms+.save,.pcard .terms+.btn{margin-top:22px}
       .pcard .save{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(31,216,201,.12);border:1px solid rgba(31,216,201,.3);border-radius:16px;padding:14px 16px;margin-bottom:26px;font-size:.96rem}
       .pcard .save b{color:var(--teal)}
       .pcard .btn{width:100%;justify-content:center}
@@ -939,7 +943,7 @@ const sheet = [
             <li class="rv d2"><b>Buttons in the right place</b><span>We watch how visitors use your site and keep adjusting it, so calling you is the easy next step.</span></li>
             <li class="rv"><b>SEO comes with it</b><span>GEO is our specialty. The groundwork it takes is what ordinary <span class="bl">Google search</span> rewards too.</span></li>
             <li class="rv d1"><b>Hosting is included</b><span>Fast, secure, looked after. Switch your old host off once the new site is live.</span></li>
-            <li class="rv d2"><b>You own it</b><span>Your domain, your content and your site are yours. When the term ends, you can take them with you.</span></li>
+            <li class="rv d2"><b>You own it</b><span>Your domain, your content and your site are yours. If you ever leave, you take them with you.</span></li>
           </ul>
         </div>
       </section>
@@ -979,7 +983,9 @@ const sheet = [
             <p class="magic">This is where the magic happens. Your site, rebuilt so AI reads every word.</p>
             <div class="small">Then</div>
             <div class="row"><div class="big">$129</div><div class="per">a month<br />plus GST</div></div>
-            <p class="terms">12-month term. Website, hosting, GEO, SEO, the ongoing work and your monthly report, all in.</p>
+            <p class="terms">12-month plan. Website, hosting, GEO, SEO, the ongoing work and your monthly report, all in.</p>
+            <p class="terms bonus"><strong>Your first month after launch is free.</strong> Thirteen months for the price of twelve.</p>
+            <p class="terms">Stop any time. Paid the year in advance and change your mind? We refund the months you have not used. The setup fee pays for the build and stays with us.</p>
             <div class="save"><span>Pay the year in advance: <b>$1,350</b>, plus the setup</span><b>Save $198</b></div>
             <a class="btn primary" href="/free-report">Get my free report</a>
           </div>
@@ -1013,6 +1019,7 @@ const sheet = [
                 <li>Your business facts stated the same way on your site, on Google and on your listings.</li>
                 <li>A written record every month of what the engines said.</li>
                 <li>Your domain, your content and your site stay yours.</li>
+                <li>Stop any time. On an annual plan, the months you have not used are refunded.</li>
               </ul>
             </div>
             <div class="pbox no rv d1">
@@ -1111,7 +1118,7 @@ const sheet = [
     <footer>
       <div class="wrap">
         <span>© {new Date().getFullYear()} Fossik · New Zealand</span>
-        <span>One-off setup fee $699 · $129 a month on a 12-month term · Year in advance $1,350 · Prices exclude GST</span>
+        <span>One-off setup fee $699 · $129 a month, first month after launch free · Year in advance $1,350 · Stop any time · Prices exclude GST</span>
       </div>
     </footer>
 

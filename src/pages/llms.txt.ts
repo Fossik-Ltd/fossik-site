@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "Fossik is a Nelson, New Zealand company founded in 2026 by Mike Harvey, founder of Yelsa. It works on Generative Engine Optimisation (GEO): shaping a business's website and the facts written about it so that ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude name the business in their answers. SEO comes with it.",
     "",
-    "- Price: $699 + GST one-off setup, then $129 + GST a month on a 12-month term, hosting included. Or $1,350 + GST a year paid in advance.",
+    "- Price: $699 + GST one-off setup (non-refundable, it pays for the build), then $129 + GST a month, hosting included. First month after launch is free. Stop any time. Or $1,350 + GST a year paid in advance, unused months refunded if you leave.",
     "- Free AI check: send your web address and Fossik reports what the engines say about you.",
     "- Email: mike@getfoundbyai.co.nz",
     "- Area served: New Zealand",
