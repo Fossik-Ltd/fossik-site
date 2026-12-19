@@ -142,8 +142,9 @@ const sheet = [
       .hero .catch{font-size:clamp(1.08rem,1.6vw,1.24rem);color:rgba(255,255,255,.76);max-width:54ch;margin-bottom:30px}
       .hero .catch strong{color:#fff;font-weight:600}
       .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-      .hero .onebill{margin-top:24px;font-size:.95rem;color:rgba(255,255,255,.6)}
-      .hero .onebill b{color:#fff;font-weight:600}
+      /* The small print: everybody reads it, so it is where the good news goes (Mike, 19 Dec 2026). */
+      .hero .small-print{margin:clamp(40px,6vw,64px) 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font:400 .78rem/1.6 var(--body);color:rgba(255,255,255,.55);letter-spacing:.01em}
+      .hero .small-print span{color:rgba(255,255,255,.8);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.68rem;margin-right:8px}
       @media (max-width:940px){.hero .cols{grid-template-columns:1fr}}
 
       /* chat demo */
@@ -527,7 +528,6 @@ const sheet = [
               </a>
               <a class="btn ghost" href="#how">How it works</a>
             </div>
-            <p class="onebill"><b>Managed in New Zealand, by people, with AI doing the heavy lifting.</b> Every report is personally read and reviewed by our New Zealand team before it reaches you. SEO is part of the package: one site, one monthly bill.</p>
           </div>
 
           <div class="chat" aria-label="Illustration of an AI answer naming a business">
@@ -539,6 +539,9 @@ const sheet = [
             </div>
             <p class="note">Illustration. No one can promise what an AI engine will say.</p>
           </div>
+        </div>
+        <div class="wrap">
+          <p class="small-print"><span>The small print.</span> Managed in New Zealand by real people, with AI doing the heavy lifting. Every report is personally read and reviewed by our New Zealand team before it reaches you. SEO is part of the package. One site, one monthly bill. Nothing changes on your site until you say so.</p>
         </div>
       </section>
 
