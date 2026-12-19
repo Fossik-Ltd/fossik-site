@@ -60,6 +60,9 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
       [hidden]{display:none!important}
           .choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
       .btn.alt { background: transparent; color: var(--teal, #1dd3c0); border: 1.5px solid currentColor; box-shadow: none; }
+      .end { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
+      .end .btn { display: inline-flex; width: auto; min-width: 240px; justify-content: center; text-decoration: none; }
+      .end-note { margin-top: 14px; font-size: .88rem; }
 </style>
   </head>
   <body>
@@ -132,8 +135,11 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
           <li>Who the engines named instead, and the websites they took their facts from.</li>
           <li>How your site reads to an AI engine: a score out of 100, with what needs doing, in order.</li>
         </ul>
-        <p class="safe">Nothing else happens unless you ask.</p>
-        <p class="safe">Add hello@fossik.co.nz to your contacts so it reaches your inbox. <a href="/">Back to fossik.co.nz</a></p>
+        <p class="safe">Nothing else happens unless you ask. Add hello@fossik.co.nz to your contacts so it reaches your inbox.</p>
+        <div class="end">
+          <a class="btn alt" href="/">Back to the home page</a>
+          <p class="safe end-note">You can close this tab. Your report is on its way.</p>
+        </div>
       </section>
     </main>
     <footer>Fossik · <a href="mailto:hello@fossik.co.nz">hello@fossik.co.nz</a> · Working with businesses across New Zealand</footer>
