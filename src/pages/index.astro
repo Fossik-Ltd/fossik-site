@@ -175,7 +175,13 @@ const sheet = [
       /* engines strip */
       /* be part of the conversation */
       .convo{background:var(--paper)}
-      .convo h2{max-width:20ch;margin-bottom:.5em}
+      .convo h2{max-width:22ch;margin-bottom:.6em}
+      .convo .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(18px,3vw,36px);margin:0 0 clamp(26px,4vw,40px)}
+      .convo .intro .lede{margin:0;max-width:none}
+      .convo .intro .lede:first-child{color:var(--text)}
+      .convo .engines-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:clamp(40px,6vw,64px)}
+      .convo .engines-row small{font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+      .convo .engines-row span{font:600 .9rem/1 var(--body);color:var(--text);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
       .convo .lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:0 0 clamp(32px,5vw,56px)}
       .convo .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
       .convo .ask{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;gap:18px;min-width:0;box-shadow:0 30px 60px -34px rgba(4,22,27,.55)}
@@ -556,8 +562,13 @@ const sheet = [
       <section class="convo" id="conversation">
         <div class="wrap">
           <span class="eyebrow rv">Chat search</span>
-          <h2 class="rv">Let chat search include you in the conversation.</h2>
-          <p class="lede rv d1">People are asking where they used to search. They ask in full sentences, and the answer names a few businesses. Those businesses are in the conversation. Everyone else is not mentioned.</p>
+          <h2 class="rv">Chat search is asking ChatGPT a question in your own words and getting <em class="s">one answer back.</em></h2>
+          <div class="intro rv d1">
+          <p class="lede">Think about your own habits. The last time you needed a plumber, an accountant or a builder, did you type three words into <span class="bl">Google search</span>, or did you ask?</p>
+          <p class="lede">More people ask every month. It is a snowball on its way to being a tsunami.</p>
+          <p class="lede">Getting your business acquainted with chat search early gives you the head start SEO specialists spent twenty years and a fortune chasing for their clients. Early is the whole game.</p>
+          </div>
+          <div class="engines-row rv d1" aria-label="The engines people ask"><small>The engines people ask</small><span>ChatGPT</span><span>Google AI Mode</span><span>Gemini</span><span>Perplexity</span><span>Copilot</span><span>Claude</span></div>
           <div class="three">
             <div class="ask rv">
               <h3>When they ask for <em class="s">the best.</em></h3>
@@ -575,7 +586,7 @@ const sheet = [
               <p>Local makers are asked for by town and by craft. We tell the engines where you are, what you make and who made it.</p>
             </div>
           </div>
-          <p class="term rv"><strong>What is chat search?</strong> Chat search is asking ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot or Claude a question in your own words and getting an answer in return. The trade calls it AI search, or GEO, Generative Engine Optimisation. We call it chat search, because that is what it is.</p>
+          <p class="term rv"><strong>Why we say chat search.</strong> The trade calls it AI search, or GEO, Generative Engine Optimisation. We call it chat search, because that is what it is.</p>
         </div>
       </section>
 
