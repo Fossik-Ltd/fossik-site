@@ -8,14 +8,10 @@ const email = "hello@fossik.co.nz";
 const engines = ["ChatGPT", "Google AI Mode", "Gemini", "Perplexity", "Copilot", "Claude"];
 
 const faqs = [
-  { q: "What is chat search, or AI search?", a: "Chat search is when someone asks a question in ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot or Claude and gets an answer instead of a list of links. The trade calls it AI search. We build your website so those engines have the facts to name you." },
   { q: "What is GEO?", a: "GEO stands for Generative Engine Optimisation. SEO gets you onto a list of links. GEO gets you named in the answer. It means shaping your website and everything written about you so that AI engines such as ChatGPT, Google AI Mode, Gemini, Perplexity, Copilot and Claude mention you and cite you." },
   { q: "Do you do SEO as well?", a: "Yes. GEO is our specialty, and SEO comes with it. Doing GEO properly means a fast site, clear business details, pages that answer real questions, reviews and matching listings, which is the groundwork Google search rewards too. If you have never had SEO, you get it as part of the job. If you are paying for SEO now, this covers that groundwork and adds the AI work." },
-  { q: "What does it cost?", a: "A one-off setup fee of $699 plus GST. Then $129 plus GST a month on a 12-month term, hosting included. Pay the year in advance for $1,350 plus GST and save $198. The setup fee applies either way." },
   { q: "Do I keep my domain?", a: "Yes. Your domain stays in your name at your registrar. We point it at the new site. When the term ends you can leave, and you take your site and your domain with you." },
   { q: "Can I cancel my current hosting?", a: "Yes. Once your new site is live and you have checked it, we tell you in writing that the old host can be switched off." },
-  { q: "What kind of business is this for?", a: "Any business, anywhere in New Zealand, whose customers research before they choose: builders, mortgage advisers, jewellers, clinics, accountants, makers, specialists. If people ask who is best before they pick up the phone, this is for you." },
-  { q: "Do you guarantee I will be recommended by ChatGPT?", a: "No, and nobody can. No one controls what an AI engine says, and answers change from day to day. We do the work the evidence says gets businesses named, and we show you every month what the engines said." },
 ];
 
 const jsonLd = JSON.stringify({
@@ -317,6 +313,7 @@ const sheet = [
       .intent blockquote{margin:0;font:800 clamp(2rem,4.8vw,3.8rem)/1.08 var(--display);letter-spacing:-.03em}
       .intent blockquote{color:var(--text)}
       .intent blockquote .who{color:var(--teal-2)}
+      .intent .trades{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);font-weight:500}
       .hl{color:var(--teal);text-shadow:0 0 30px rgba(31,216,201,.45)}
       /* "blue link" is the old world: every mention wears a zesty luminous blue (Mike, 19 Dec 2026). */
       .bl{color:var(--blue-ink);font-weight:inherit;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:currentColor}
@@ -682,6 +679,24 @@ const sheet = [
         </div>
       </section>
 
+      <!-- NELSON -->
+      <section class="nelson dark" id="nelson">
+        <div class="wrap cols">
+          <div class="rv">
+            <div class="tiles" aria-hidden="true">
+              {Array.from({ length: 16 }).map((_, i) => <div class="tile"><b>Result {i + 1}</b>Directory listing</div>)}
+              <div class="you"><b>A plumber's own website</b><span>Not on the page</span></div>
+            </div>
+          </div>
+          <div class="side rv d1">
+            <span class="eyebrow">We ran the test</span>
+            <h2>Sixteen results. <em class="s">Not one</em> business speaking for itself.</h2>
+            <p style="margin-top:22px">We picked one New Zealand city and searched for its best plumber in the search index ChatGPT draws on. Every result was a directory page. We asked about builders: the same story. In our test the directories owned the question, and the businesses rented space in them.</p>
+            <p class="floor">The businesses that put their own site and their own facts in order now will be the ones the engines already know when everyone else catches up.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- STATS -->
       <section class="stats">
         <div class="wrap g">
@@ -694,11 +709,6 @@ const sheet = [
             <b>68<small>%</small></b>
             <p>of <span class="bl">Google searches</span> in the US now end without a click on any website.</p>
             <cite>SparkToro, June 2026</cite>
-          </div>
-          <div class="stat rv d2">
-            <b>0<small>of 16</small></b>
-            <p>results for the best plumber in one New Zealand city were a plumber's own website. Every one was a directory.</p>
-            <cite>Our test, Nelson, December 2026</cite>
           </div>
         </div>
       </section>
@@ -716,21 +726,7 @@ const sheet = [
           <div class="side rv d1">
             <p>The people asking AI are not browsing. They are researching, taking the time to find who is best to work with before they make contact.</p>
             <p><strong>If you want to work with discerning clients, this is where you'll meet them.</strong> The craftsman-built home. The accountant who knows a smaller business inside out. The mortgage advice that saves a family years. Be part of the conversation when it matters.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- THE PRINCIPLE: SPEAKING THE LANGUAGE -->
-      <section class="lang" id="language">
-        <div class="wrap">
-          <span class="eyebrow rv">The principle</span>
-          <h2 class="rv">We get your website speaking the language chat search speaks.</h2>
-          <p class="lede rv d1"><strong>Chat search is the interpreter of your information.</strong> Before it will drop you into a conversation, it needs to know you. To know you, it has to understand what you are about and who you are, and absorb it. So we get your website speaking its language.</p>
-          <div class="flow">
-            <div class="fl rv"><h3>Read</h3><p>Your pages open to every AI crawler, in clean code they take in at a glance.</p></div>
-            <div class="fl rv d1"><h3>Know</h3><p>Who you are and what you are about, stated as facts in the format the engines are built to consume.</p></div>
-            <div class="fl rv d2"><h3>Absorb</h3><p>Reviews, awards and outside mentions lined up, so it takes you in as a business worth naming.</p></div>
-            <div class="fl rv d2"><h3>Drop you in</h3><p>When the right question is asked, chat search has everything it needs to drop you into the conversation.</p></div>
+            <p class="trades">Builders, mortgage advisers, jewellers, clinics, accountants, makers, specialists. If people ask who is best before they pick up the phone, this is for you.</p>
           </div>
         </div>
       </section>
@@ -744,7 +740,7 @@ const sheet = [
               <h2 class="rv">An AI engine names a business it can <em class="s">read, understand and check.</em></h2>
             </div>
             <div class="rv d1">
-              <p class="lede">That is three jobs. A website built for the <span class="bl">blue-link</span> world was built for none of them.</p>
+              <p class="lede"><strong>Chat search is the interpreter of your information.</strong> Before it will drop you into a conversation, it needs to know you. That is three jobs, and a website built for the <span class="bl">blue-link</span> world was built for none of them.</p>
               <p class="lede">We do all three as groundwork. Then we measure, review and improve: every month, every quarter, across the year.</p>
             </div>
           </div>
@@ -940,53 +936,11 @@ const sheet = [
         </div>
       </section>
 
-      <!-- HOSTING AND SECURITY -->
-      <section class="host" id="hosting">
-        <div class="wrap cols">
-          <div>
-            <span class="eyebrow rv">Hosting included</span>
-            <h2 class="rv">Nothing on your site for an attacker to log in to.</h2>
-            <p class="lede rv d1">We host every site we build, on Cloudflare, one of the largest networks in the world. And we build it a different way: your site is finished pages of clean code, with no control panel, no plugins and no database behind it.</p>
-            <ul class="rv d1">
-              <li><strong>No control panel, no WordPress, no plugins.</strong> <span>Nothing to patch and nothing left out of date.</span></li>
-              <li><strong>No database and no admin login on your site.</strong> <span>There is no login page on your site for anyone to attack.</span></li>
-              <li><strong>Secure connection and attack protection built in.</strong> <span>Served from a data centre near whoever is asking.</span></li>
-              <li><strong>Every version kept.</strong> <span>Your whole site sits in a private vault, so any earlier version can be restored.</span></li>
-            </ul>
-          </div>
-          <div class="case rv d1">
-            <small>The 2026 cPanel attack</small>
-            <div class="n">40,000+</div>
-            <p><strong>servers were taken over</strong> through a flaw in cPanel, the control panel behind millions of ordinary websites. Sites were defaced, and some were locked for ransom.</p>
-            <p><strong>A site built our way has no cPanel to attack.</strong> Our sites do not run on cPanel, or on anything like it.</p>
-            <p class="cite">Source: <a href="https://www.securityweek.com/over-40000-servers-compromised-in-ongoing-cpanel-exploitation/" rel="noopener">SecurityWeek</a>, on Shadowserver counts, May 2026.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- NELSON -->
-      <section class="nelson dark" id="nelson">
-        <div class="wrap cols">
-          <div class="rv">
-            <div class="tiles" aria-hidden="true">
-              {Array.from({ length: 16 }).map((_, i) => <div class="tile"><b>Result {i + 1}</b>Directory listing</div>)}
-              <div class="you"><b>A plumber's own website</b><span>Not on the page</span></div>
-            </div>
-          </div>
-          <div class="side rv d1">
-            <span class="eyebrow">We ran the test</span>
-            <h2>Sixteen results. <em class="s">Not one</em> business speaking for itself.</h2>
-            <p style="margin-top:22px">We picked one New Zealand city and searched for its best plumber in the search index ChatGPT draws on. Every result was a directory page. We asked about builders: the same story. In our test the directories owned the question, and the businesses rented space in them.</p>
-            <p class="floor">The businesses that put their own site and their own facts in order now will be the ones the engines already know when everyone else catches up.</p>
-          </div>
-        </div>
-      </section>
-
       <!-- GETTING STARTED -->
       <section class="how" id="start">
         <div class="wrap">
           <span class="eyebrow rv">Getting started</span>
-          <h2 class="rv">Send us your web address. We do the rest.</h2>
+          <h2 class="rv">From web address to live site in <em class="s">four steps.</em></h2>
           <div class="steps">
             <div class="step rv">
               <h3>We read everything</h3>
@@ -1057,6 +1011,30 @@ const sheet = [
               <h3>What nobody can promise</h3>
               <p>No one controls what ChatGPT, Google or any AI engine says, and answers change from one day to the next. We do not promise a position, a mention or a number of calls. We do the work the evidence says gets businesses named, and we show you the results as they are.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOSTING AND SECURITY -->
+      <section class="host" id="hosting">
+        <div class="wrap cols">
+          <div>
+            <span class="eyebrow rv">Hosting included</span>
+            <h2 class="rv">Nothing on your site for an attacker to log in to.</h2>
+            <p class="lede rv d1">We host every site we build, on Cloudflare, one of the largest networks in the world. And we build it a different way: your site is finished pages of clean code, with no control panel, no plugins and no database behind it.</p>
+            <ul class="rv d1">
+              <li><strong>No control panel, no WordPress, no plugins.</strong> <span>Nothing to patch and nothing left out of date.</span></li>
+              <li><strong>No database and no admin login on your site.</strong> <span>There is no login page on your site for anyone to attack.</span></li>
+              <li><strong>Secure connection and attack protection built in.</strong> <span>Served from a data centre near whoever is asking.</span></li>
+              <li><strong>Every version kept.</strong> <span>Your whole site sits in a private vault, so any earlier version can be restored.</span></li>
+            </ul>
+          </div>
+          <div class="case rv d1">
+            <small>The 2026 cPanel attack</small>
+            <div class="n">40,000+</div>
+            <p><strong>servers were taken over</strong> through a flaw in cPanel, the control panel behind millions of ordinary websites. Sites were defaced, and some were locked for ransom.</p>
+            <p><strong>A site built our way has no cPanel to attack.</strong> Our sites do not run on cPanel, or on anything like it.</p>
+            <p class="cite">Source: <a href="https://www.securityweek.com/over-40000-servers-compromised-in-ongoing-cpanel-exploitation/" rel="noopener">SecurityWeek</a>, on Shadowserver counts, May 2026.</p>
           </div>
         </div>
       </section>
