@@ -129,7 +129,7 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
       <section class="screen" id="s4" aria-labelledby="h4">
         <p class="eyebrow">Done</p>
         <h1 id="h4">Done. We are asking <em>the engines now.</em></h1>
-        <p class="sub" id="done-sub">Yours lands within 24 hours, from hello@fossik.co.nz. A person reads it before it goes out.</p>
+        <p class="sub" id="done-sub">Yours lands within 24 hours, from hello@fossik.co.nz. Our founder reads it personally before it goes out.</p>
         <ul class="what">
           <li id="what1">How many answers named your business, engine by engine, and how far down each answer you first appear.</li>
           <li>Who the engines named instead, and the websites they took their facts from.</li>
@@ -232,9 +232,9 @@ const description = "See what ChatGPT, Claude, Perplexity and Gemini say when a 
             sub.textContent = "Your copy lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz.";
           } else if (want === "update") {
             h4.innerHTML = "Done. We are asking <em>the engines again.</em>";
-            sub.textContent = "Your updated report lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ". A person reads it before it goes out.";
+            sub.textContent = "Your updated report lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. It shows what moved since " + niceDate(d.lastReportAt) + ". Our founder reads it personally before it goes out.";
           } else {
-            sub.textContent = "Yours lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. A person reads it before it goes out.";
+            sub.textContent = "Yours lands at " + state.email.toLowerCase() + " within 24 hours, from hello@fossik.co.nz. Our founder reads it personally before it goes out.";
           }
           if (state.business) document.getElementById("what1").textContent = "How many answers named " + state.business + ", engine by engine, and how far down each answer you first appear.";
           go(4);
