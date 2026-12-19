@@ -320,7 +320,9 @@ const sheet = [
       @media (max-width:560px){.inrep ol{columns:1}}
 
       /* what you get */
-      .get .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:54px}
+      .get .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:54px}
+      .get .lede{font-size:1.1rem;line-height:1.7;max-width:54ch}
+      .get .lede+.lede{margin-top:14px}
       .get .panels{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px}
       .panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);min-width:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
       .panel.tealp{background:linear-gradient(160deg,var(--mint),#fff 70%)}
@@ -784,9 +786,13 @@ const sheet = [
           <div class="top">
             <div>
               <span class="eyebrow rv">What you get</span>
-              <h2 class="rv">A site built to be quoted, and a full report every month.</h2>
+              <h2 class="rv">A website ChatGPT can read and repeat. And a report every month on <em class="s">what it says about you.</em></h2>
             </div>
-            <p class="lede rv d1">AI engines repeat clear claims that sit next to evidence. So that is how we build: what you are known for, and the facts that back it, on every page.</p>
+            <div class="rv d1">
+              <p class="lede">When someone asks ChatGPT who to call, it answers with facts it has read and trusts. Most websites give it very little to work with: a slogan, a photo, a contact form.</p>
+              <p class="lede">So we rebuild your website around the plain facts of your business. What you do, where, for whom, what you are known for, and the proof beside each claim: your reviews, your credentials, your years in the trade. Written the way a person would say it, so an AI engine can repeat it.</p>
+              <p class="lede">Then, every month, we ask ChatGPT, Google, Perplexity and Claude the questions your customers ask, and send you one report: how often they named you, what they said, who else they named, and what we changed because of it.</p>
+            </div>
           </div>
 
           <div class="panels">
